@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAEPSaúde - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra Lateral Esquerda (Sidebar) -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <img id="foto-perfil" src="https://ui-avatars.com/api/?name=SA&background=000&color=fff&size=150" alt="Avatar">
+                <h2 id="user-name">SAEPSaúde</h2>
+                
+                <!-- Estatísticas -->
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <strong id="total-atividades">0</strong>
+                        <small>Qtd. Atividades</small>
+                    </div>
+                    <div class="stat-item">
+                        <strong id="total-calorias">0</strong>
+                        <small>Qtd. Calorias</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active">📊 Atividade</a>
+                <a href="#" id="btn-nova-atividade" class="menu-item">➕ Criar Atividade</a>
+            </nav>
+
+            <!-- Rodapé da Sidebar -->
+            <footer class="sidebar-footer">
+                <h3>SAEPSaúde</h3>
+                <div class="social-icons">
+                    <span>📷</span> <span>🐦</span> <span>🎵</span>
+                </div>
+                <small>Copyright - 2025/2026</small>
+            </footer>
+        </aside>
+
+        <!-- Área Principal (Feed) -->
+        <main class="main-content">
+            <!-- Botão de Login no Topo Direito -->
+            <header class="top-header">
+                <button id="btn-open-login" class="btn-login-top">Login</button>
+            </header>
+
+            <!-- Cabeçalho das Colunas do Feed -->
+            <div class="feed-colunas">
+                <span>Corrida</span>
+                <span>Caminhada</span>
+                <span>Trilha</span>
+            </div>
+
+            <!-- Lista de Atividades -->
+            <div id="lista-atividades" class="feed-list">
+                <!-- Cards renderizados via JS -->
+            </div>
+
+            <!-- Paginação Fictícia -->
+            <div class="pagination">
+                <button>Anterior</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>Próximo</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modais mantidos do seu código -->
+    <div id="login-modal" class="modal oculto">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button id="btn-fechar-login" class="btn-fechar-x">X</button>
+            </div>
+            <div class="modal-body">
+                <label>Email</label>
+                <input type="email" id="email-login">
+                <label>Senha</label>
+                <input type="password" id="senha-login">
+            </div>
+            <div class="modal-actions-center">
+                <button id="btn-logar" class="btn-dark">Login</button>
+                <button id="btn-cancelar-login" class="btn-light">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="atividade-modal" class="modal oculto">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nova Atividade</h2>
+                <button id="btn-fechar-atividade" class="btn-fechar-x">X</button>
+            </div>
+            <div class="modal-body">
+                <select id="tipo-atividade">
+                    <option value="Corrida">Corrida</option>
+                    <option value="Caminhada">Caminhada</option>
+                    <option value="Trilha">Trilha</option>
+                </select>
+                <input type="number" id="distancia-atividade" placeholder="Distância (metros)">
+                <input type="number" id="duracao-atividade" placeholder="Duração (minutos)">
+                <input type="number" id="calorias-atividade" placeholder="Calorias">
+            </div>
+            <div class="modal-actions-center">
+                <button id="btn-salvar-atividade" class="btn-dark">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 280px;
+    background-color: #2b2b2b;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.user-profile {
+    padding: 30px 20px 10px;
+    text-align: center;
+}
+
+.user-profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #555;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+.user-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 15px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+}
+
+.stat-item strong {
+    font-size: 1.5rem;
+}
+
+.stat-item small {
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+/* Menu da Sidebar */
+.sidebar-menu {
+    flex-grow: 1;
+    margin-top: 20px;
+}
+
+.menu-item {
+    display: block;
+    padding: 15px 20px;
+    color: #aaa;
+    text-decoration: none;
+    border-bottom: 1px solid #3a3a3a;
+    border-top: 1px solid #3a3a3a;
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: #444;
+    color: white;
+}
+
+/* Rodapé da Sidebar */
+.sidebar-footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #444;
+}
+
+.social-icons {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    letter-spacing: 10px;
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+    overflow-y: auto;
+}
+
+.top-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.btn-login-top {
+    padding: 8px 30px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Barra do feed */
+.feed-colunas {
+    background-color: #333;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    font-weight: bold;
+}
+
+.feed-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- CARDS IDÊNTICOS AO PDF --- */
+.card-atividade {
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.card-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px; /* Levemente quadrado como no PDF */
+    margin-right: 20px;
+    object-fit: cover;
+}
+
+.card-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-linha-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nome-user {
+    font-size: 1.1rem;
+    width: 150px; /* Fixa largura para alinhar */
+}
+
+.tipo-atividade {
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.data-hora {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.card-linha-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dados-atividade {
+    display: flex;
+    gap: 40px;
+}
+
+.dado-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dado-item span {
+    font-weight: bold;
+}
+
+.dado-item small {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.acoes-card {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- PAGINAÇÃO --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 5px;
+}
+
+.pagination button {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+.pagination button.active {
+    background: #333;
+    color: white;
+}
+
+/* --- MODAIS --- */
+.oculto { display: none !important; }
+
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+    width: 350px;
+    border: 1px solid #ccc;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-fechar-x {
+    background: none; border: none; font-size: 1.2rem; cursor: pointer;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-body input, .modal-body select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.modal-actions-center {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Estilização da seção de comentários dentro dos cards */
+.card-comentarios {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e0e0e0;
+}
+
+.lista-comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.comentario-item {
+    font-size: 0.85rem;
+    background: #f9f9f9;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.form-comentario {
+    display: flex;
+    gap: 8px;
+}
+
+.form-comentario input {
+    flex-grow: 1;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.form-comentario button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.form-comentario button:hover {
+    background: #555;
+}
+
+.btn-dark { background: #333; color: white; padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer; }
+.btn-light { background: white; color: #333; padding: 8px 20px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; }
